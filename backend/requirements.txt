@@ -10,8 +10,6 @@ alembic
 pymupdf
 fastembed
 
-anthropic
-
 ragas
 datasets
 
@@ -25,4 +23,4 @@ httpx
 tiktoken
 
 pdfplumber==0.11.11
-groq
+groq==1.7.0

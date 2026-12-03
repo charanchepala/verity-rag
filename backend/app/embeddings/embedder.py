@@ -1,6 +1,5 @@
 
 from fastembed import TextEmbedding
-from app.database import SessionLocal
 
 def embed_chunks(chunks: list) -> int:
     """

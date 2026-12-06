@@ -3,12 +3,10 @@ from app.generation.context_builder import build_context
 from app.generation.prompt_builder import build_prompt
 from app.generation.llm_client import generate_llm_response
 from app.generation.citation_normalizer import normalize_citations
+from app.generation.constants import CANONICAL_ABSTENTION
 
 
-INSUFFICIENT_CONTEXT_RESPONSE = (
-    "The provided documents do not contain sufficient "
-    "information to answer this question."
-)
+INSUFFICIENT_CONTEXT_RESPONSE = CANONICAL_ABSTENTION
 
 
 def generate_answer(

@@ -68,6 +68,7 @@ def search_keyword_chunks(
             "chunk_id": str(chunk.id),
             "chunk_index": chunk.chunk_index,
             "page_number": chunk.page_number,
+            "page_end": chunk.page_end,
             "content": chunk.content,
             "keyword_score": round(float(keyword_score), 4)
         }

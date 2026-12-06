@@ -84,4 +84,112 @@ for name, question, context in test_cases:
         )
 
 
+
+print("\n" + "=" * 75)
+print("CROSS-SOURCE CITATION CONTRACT VALIDATION")
+print("=" * 75)
+
+system_prompt = " ".join(
+    result["system_prompt"].split()
+)
+
+user_prompt = " ".join(
+    result["user_prompt"].split()
+)
+
+cross_source_checks = {
+    "Combined evidence requirement": (
+        "A factual claim may require evidence from multiple "
+        "sources to establish its complete meaning."
+        in system_prompt
+    ),
+
+    "Combined evidence evaluation": (
+        "Evaluate the combined evidence before forming "
+        "the claim."
+        in system_prompt
+    ),
+
+    "Multiple-source citation requirement": (
+        "cite every contributing source together "
+        "using the format [S1][S2]"
+        in system_prompt
+    ),
+
+    "Missing citation prevention": (
+        "Do not omit a necessary supporting source."
+        in system_prompt
+    ),
+
+    "Irrelevant citation prevention": (
+        "Do not include irrelevant or unnecessary citations."
+        in system_prompt
+    ),
+
+    "Source boundary awareness": (
+        "A sentence or explanation may continue across "
+        "source boundaries."
+        in system_prompt
+    ),
+
+    "Document structure awareness": (
+        "Use document identity, page numbers, and chunk "
+        "indices when available to understand source order."
+        in system_prompt
+    ),
+
+    "Retrieval order awareness": (
+        "Retrieval ranking does not necessarily represent "
+        "the original document order."
+        in system_prompt
+    ),
+
+    "Unrelated fragment protection": (
+        "Do not combine unrelated fragments or assume "
+        "that missing text supports a claim."
+        in system_prompt
+    ),
+
+    "Final citation audit": (
+        "check that the cited sources collectively support "
+        "every material assertion in each factual claim."
+        in system_prompt
+    ),
+
+    "Insufficient evidence protection": (
+        "If the available evidence cannot establish a "
+        "required assertion, follow the insufficient-context "
+        "response rule."
+        in system_prompt
+    ),
+
+    "User prompt citation completeness": (
+        "Cite all necessary evidence supporting each "
+        "factual claim."
+        in user_prompt
+    ),
+
+    "User prompt combined citations": (
+        "When a claim depends on multiple sources, cite "
+        "every contributing source together."
+        in user_prompt
+    ),
+}
+
+passed = 0
+
+for name, successful in cross_source_checks.items():
+
+    assert successful, f"{name}: FAILED"
+
+    passed += 1
+
+    print(f"{name}: PASSED")
+
+
+print(
+    f"\nCross-source contract checks: "
+    f"{passed}/{len(cross_source_checks)}"
+)
+
 print("\nAll prompt builder tests passed.")

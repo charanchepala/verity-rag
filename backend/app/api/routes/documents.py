@@ -81,15 +81,18 @@ def upload_document(file: UploadFile = File(...)):
         # Save generated chunks
         chunk_records = []
 
+
         for chunk in chunks:
             chunk_record = DocumentChunk(
                 document_id=document.id,
                 content=chunk["content"],
                 page_number=chunk["page_number"],
+                page_end=chunk["page_end"],
                 chunk_index=chunk["chunk_index"]
             )
 
             chunk_records.append(chunk_record)
+
 
         db.add_all(chunk_records)
         db.flush()

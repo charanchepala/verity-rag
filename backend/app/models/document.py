@@ -46,6 +46,8 @@ class Document(Base):
         nullable=False
     )
 
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
     # Upload timestamp
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

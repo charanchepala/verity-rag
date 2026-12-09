@@ -15,7 +15,7 @@ def embed_chunks(chunks: list) -> int:
 
     embeddings = generate_embeddings(texts)
 
-    for chunk, embedding in zip(chunks, embeddings):
+    for chunk, embedding in zip(chunks, embeddings, strict=True):
         chunk.embedding = embedding
 
     return len(chunks)

@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-multipart
+sqlalchemy
+psycopg[binary]
+pgvector
+alembic
+fastembed
+filelock>=4.3.0
+pydantic
+pydantic-settings
+python-dotenv
+httpx
+tiktoken
+pdfplumber==0.11.11
+groq==1.7.0

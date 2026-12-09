@@ -13,7 +13,7 @@ FOOTER_PATTERN = re.compile(
 PARAGRAPH_GAP = 23.0
 
 
-def extract_pdf_pages(file_path: str | Path) -> list[dict]:
+def extract_pdf_pages(file_path: str | Path, *, max_pages: int | None = None) -> list[dict]:
     """
     Extract PDF text using pdfplumber.
 
@@ -34,6 +34,8 @@ def extract_pdf_pages(file_path: str | Path) -> list[dict]:
 
     try:
         with pdfplumber.open(file_path) as pdf:
+            if max_pages is not None and len(pdf.pages) > max_pages:
+                raise ValueError("PDF exceeds the page limit.")
 
             for page_number, page in enumerate(pdf.pages, start=1):
 

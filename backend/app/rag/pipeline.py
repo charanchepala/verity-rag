@@ -580,11 +580,16 @@ def run_rag_pipeline(
     db: Session,
     question: str,
     document_id: str | None = None,
-    top_k: int = DEFAULT_TOP_K
+    top_k: int = DEFAULT_TOP_K,
+    *,
+    release_read_transaction: bool = False,
 ) -> dict:
     """
     Execute retrieval, generation, grounding
     verification and controlled answer release.
+
+    Callers that own a read-only transaction can release its
+    connection before provider requests.
     """
 
     pipeline_start = perf_counter()
@@ -627,6 +632,8 @@ def run_rag_pipeline(
         document_id=document_id,
         top_k=top_k
     )
+    if release_read_transaction:
+        db.rollback()
 
     retrieval_latency = round(
         perf_counter() - retrieval_start,

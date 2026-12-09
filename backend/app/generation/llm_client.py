@@ -1,7 +1,24 @@
 
+from collections import deque
+from threading import Lock
+from time import monotonic
+
 from groq import Groq
 
 from app.core.config import settings
+
+_request_times: deque[float] = deque()
+_request_lock = Lock()
+
+
+def _reserve_provider_request() -> None:
+    with _request_lock:
+        now = monotonic()
+        while _request_times and _request_times[0] <= now - 60:
+            _request_times.popleft()
+        if len(_request_times) >= settings.GROQ_REQUESTS_PER_MINUTE:
+            raise RuntimeError("Local Groq request budget exhausted.")
+        _request_times.append(now)
 
 
 def get_groq_client() -> Groq:
@@ -38,6 +55,7 @@ def generate_llm_response(
         raise ValueError("Unsupported LLM provider.")
 
     with get_groq_client() as client:
+        _reserve_provider_request()
         response = client.chat.completions.create(
             model=settings.GROQ_MODEL,
             messages=[

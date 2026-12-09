@@ -1,26 +1,4 @@
-fastapi
-uvicorn[standard]
-python-multipart
-
-sqlalchemy
-psycopg[binary]
-pgvector
-alembic
+-r requirements-runtime.txt
 
 pymupdf
-fastembed
-
-ragas
-datasets
-
-pydantic
-pydantic-settings
-python-dotenv
-
 pytest
-httpx
-
-tiktoken
-
-pdfplumber==0.11.11
-groq==1.7.0

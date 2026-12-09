@@ -2,6 +2,18 @@
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.dump
+*.backup
+*.bak
+*.sql
+*.sql.gz
+backups/
+secrets/
+confidential/
 
 # Python virtual environments
 .venv/
@@ -19,15 +31,25 @@ htmlcov/
 
 # Uploaded documents
 backend/uploads/
+*.pdf
+!backend/test_document.pdf
+!backend/test_data/verity_knowledge_base.pdf
 
 # Frontend dependencies and build files
 node_modules/
+.npm-cache/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
 .next/
+.next-e2e/
 out/
 dist/
 
 # Logs
 *.log
+*.log.*
 
 # IDE settings
 .vscode/

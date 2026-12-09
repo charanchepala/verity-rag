@@ -1,0 +1,54 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  full-stack:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: verity
+          POSTGRES_PASSWORD: ci-only-local-password
+          POSTGRES_DB: verity
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd="pg_isready -U verity -d verity"
+          --health-interval=5s --health-timeout=3s --health-retries=12
+    env:
+      DATABASE_URL: postgresql+psycopg://verity:ci-only-local-password@127.0.0.1:5432/verity
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements-runtime.txt
+      - run: pip install -r requirements.txt
+      - run: python -m alembic upgrade head
+      - run: python run_phase8_regression.py
+      - run: python test_chat_verification_contract.py
+      - run: python test_chat_response_schemas.py
+      - run: python -m pytest -q test_rag_metadata_adapter.py test_chat_question_service.py test_application_integration.py test_provider_budget.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run typecheck
+        working-directory: frontend
+      - run: npm run lint
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: python run_browser_e2e.py
